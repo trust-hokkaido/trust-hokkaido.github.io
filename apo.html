@@ -46,6 +46,7 @@
   .box h1 { margin-top: 0; }
   .mark { width: 52px; height: 52px; border: 1px solid var(--ink); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
   .hidden { display: none; }
+  .copy { text-align: left; white-space: pre-wrap; background: #fff; border: 1px solid var(--line); padding: 14px 16px; font: inherit; font-size: 14px; line-height: 1.8; margin: 0 0 12px; }
 </style>
 </head>
 <body>
@@ -75,17 +76,23 @@
         <div class="field"><label>区分</label>
           <div class="seg" id="seg"><label class="on"><input type="radio" name="kind" value="個人" checked>個人</label><label><input type="radio" name="kind" value="法人">法人</label></div></div>
         <div class="field"><label for="name" id="nameLabel">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" maxlength="80"></div>
-        <div class="field"><label for="kana">フリガナ<span class="opt">任意</span></label><input type="text" id="kana" name="kana" maxlength="80" placeholder="ヤマダ タロウ"></div>
         <div class="field hidden" id="contactField"><label for="contact">ご担当者のお名前<span class="opt">任意</span></label><input type="text" id="contact" name="contact" maxlength="50"></div>
-        <div class="field"><label for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" inputmode="tel" maxlength="20" placeholder="090-1234-5678"></div>
+        <div class="field"><label for="kana">フリガナ<span class="opt">任意</span></label><input type="text" id="kana" name="kana" maxlength="80" placeholder="ヤマダ タロウ"></div>
+        <div class="field"><label for="gender">性別<span class="opt">任意</span></label>
+          <select id="gender" name="gender"><option value="">選択してください</option><option>男性</option><option>女性</option></select></div>
+        <div class="field"><label for="phone">携帯番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" inputmode="tel" maxlength="20" placeholder="090-1234-5678"></div>
+        <div class="field"><label for="birth">生年月日<span class="opt">任意</span></label><input type="text" id="birth" name="birth" inputmode="numeric" maxlength="12" placeholder="例）19900115 → 1990/01/15 になります"></div>
+        <div class="field"><label for="zip">郵便番号<span class="opt">任意</span></label><input type="text" id="zip" name="zip" inputmode="numeric" maxlength="8" placeholder="例）0600001（入れると住所が自動で入ります）"></div>
+        <div class="field"><label for="address">住所<span class="opt">任意</span></label><input type="text" id="address" name="address" maxlength="150" placeholder="札幌市〇〇区…"></div>
+        <div class="field"><label for="line">既存回線<span class="opt">任意</span></label><input type="text" id="line" name="line" maxlength="60" list="lineList" placeholder="例）フレッツ光／ソフトバンクエアー／なし">
+          <datalist id="lineList"><option value="なし"><option value="フレッツ光"><option value="ドコモ光"><option value="auひかり"><option value="ソフトバンク光"><option value="NURO光"><option value="楽天ひかり"><option value="ソフトバンクエアー"><option value="ホームルーター（ドコモ home 5G）"><option value="ポケットWiFi"><option value="建物の無料ネット"></datalist></div>
         <div class="field"><label for="carrier">携帯キャリア<span class="opt">任意</span></label>
           <select id="carrier" name="carrier"><option value="">選択してください</option><option>ドコモ</option><option>au</option><option>ソフトバンク</option><option>楽天モバイル</option><option>ahamo</option><option>povo</option><option>LINEMO</option><option>UQモバイル</option><option>ワイモバイル</option><option>格安SIM（その他）</option><option>わからない</option></select></div>
-        <div class="field"><label for="line">現回線<span class="opt">任意</span></label><input type="text" id="line" name="line" maxlength="60" list="lineList" placeholder="例）フレッツ光／ソフトバンクエアー／なし">
-          <datalist id="lineList"><option value="なし"><option value="フレッツ光"><option value="ドコモ光"><option value="auひかり"><option value="ソフトバンク光"><option value="NURO光"><option value="楽天ひかり"><option value="ソフトバンクエアー"><option value="ホームルーター（ドコモ home 5G）"><option value="ポケットWiFi"><option value="建物の無料ネット"></datalist></div>
+        <div class="field"><label for="dcard">dカード<span class="opt">任意</span></label>
+          <select id="dcard" name="dcard"><option value="">選択してください</option><option>あり</option><option>なし</option><option>わからない</option></select></div>
+        <div class="field"><label for="email">メール<span class="opt">任意</span></label><input type="email" id="email" name="email" inputmode="email" maxlength="100"></div>
         <div class="field"><label for="callTime">次の電話希望時間<span class="opt">任意</span></label>
           <select id="callTime" name="callTime"><option value="">選択してください</option><option>30分以内</option><option>09:00〜10:00</option><option>10:00〜11:00</option><option>11:00〜12:00</option><option>12:00〜13:00</option><option>13:00〜14:00</option><option>14:00〜15:00</option><option>15:00〜16:00</option><option>16:00〜17:00</option><option>17:00〜18:00</option><option>18:00〜19:00</option><option>19:00〜20:00</option><option>20:00〜21:00</option><option>21:00〜21:30</option></select></div>
-        <div class="field"><label for="email">メール<span class="opt">任意</span></label><input type="email" id="email" name="email" inputmode="email" maxlength="100"></div>
-        <div class="field"><label for="address">住所<span class="opt">任意</span></label><input type="text" id="address" name="address" maxlength="150" placeholder="札幌市〇〇区…"></div>
       </div>
 
       <div class="sec">
@@ -105,6 +112,8 @@
     <div class="mark">✓</div>
     <h1>登録しました</h1>
     <p class="lead" id="doneText"></p>
+    <pre id="copyText" class="copy"></pre>
+    <button id="copyBtn" type="button">この内容をコピーする</button>
     <button class="ghost" id="again" type="button">続けて登録する</button>
   </div>
 </div>
@@ -146,7 +155,7 @@
     var kind = f.querySelector('input[name=kind]:checked').value;
     var data = {
       type: 'apo', key: KEY, staff: v('staff'), when: v('when'), method: v('method'), kind: kind,
-      name: v('name'), kana: v('kana'), carrier: v('carrier'), line: v('line'), callTime: v('callTime'), contact: v('contact'), phone: v('phone'), email: v('email'), address: v('address'),
+      name: v('name'), kana: v('kana'), carrier: v('carrier'), line: v('line'), callTime: v('callTime'), gender: v('gender'), birth: v('birth'), zip: v('zip'), dcard: v('dcard'), contact: v('contact'), phone: v('phone'), email: v('email'), address: v('address'),
       services: Array.prototype.slice.call(f.querySelectorAll('input[name=services]:checked')).map(function (i) { return i.value; }),
       source: v('source'), note: v('note'), website: v('website')
     };
@@ -162,6 +171,13 @@
         if (!j.ok) throw new Error(j.error || '');
         store.set('trust_staff', data.staff);
         $('doneText').textContent = data.name + ' 様のアポを登録しました。';
+        $('copyText').textContent = [
+          '◆名前：' + data.name + (kind === '法人' && data.contact ? '（ご担当：' + data.contact + ' 様）' : ''),
+          '◆フリガナ：' + data.kana, '◆性別：' + data.gender, '◆携帯番号：' + data.phone,
+          '◆生年月日：' + data.birth, '◆郵便番号：' + data.zip, '◆住所：' + data.address,
+          '◆既存回線：' + data.line, '◆携帯キャリア：' + data.carrier, '◆Dカード：' + data.dcard, '◆メアド：' + data.email
+        ].join('\n');
+        $('copyBtn').textContent = 'この内容をコピーする';
         show('done'); window.scrollTo(0, 0);
       })
       .catch(function (e2) {
@@ -169,6 +185,31 @@
         showErr(m && !/fetch|network|JSON/i.test(m) ? m : '送信できませんでした。電波の良いところで、もう一度お試しください。');
       })
       .then(function () { btn.disabled = false; btn.textContent = 'アポを登録する'; });
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var t = $('copyText').textContent, b = $('copyBtn');
+    var ok = function () { b.textContent = 'コピーしました'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fallback); else fallback();
+    function fallback() { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); }
+  });
+
+  // 生年月日：19900115 → 1990/01/15
+  $('birth').addEventListener('blur', function () {
+    var d = this.value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^0-9]/g, '');
+    if (d.length === 8) this.value = d.slice(0, 4) + '/' + d.slice(4, 6) + '/' + d.slice(6);
+  });
+
+  // 郵便番号から住所を自動入力
+  $('zip').addEventListener('input', function () {
+    var z = this.value.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[^0-9]/g, '');
+    if (z.length !== 7) return;
+    this.value = z.slice(0, 3) + '-' + z.slice(3);
+    if ($('address').value.trim()) return;
+    fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode=' + z).then(function (r) { return r.json(); }).then(function (j) {
+      var a = j && j.results && j.results[0];
+      if (a && !$('address').value.trim()) $('address').value = a.address1 + a.address2 + a.address3;
+    }).catch(function () {});
   });
 
   $('again').addEventListener('click', function () {
