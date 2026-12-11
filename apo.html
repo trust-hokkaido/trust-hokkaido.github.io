@@ -24,7 +24,7 @@
   .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
   .req { font-size: 11px; color: #fff; background: var(--ink); padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
   .opt { font-size: 11px; color: var(--muted); margin-left: 6px; }
-  input[type=text], input[type=tel], input[type=email], input[type=datetime-local], select, textarea {
+  input[type=text], input[type=tel], input[type=email], input[type=datetime-local], input[type=date], select, textarea {
     width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff;
     border: 1px solid var(--line); border-radius: 0; padding: 11px 13px; -webkit-appearance: none; appearance: none;
   }
@@ -67,6 +67,9 @@
         <h2>アポの内容</h2>
         <div class="field"><label for="staff">担当スタッフ<span class="req">必須</span></label><select id="staff" name="staff"><option value="">選択してください</option></select></div>
         <div class="field"><label for="when">アポ日時<span class="req">必須</span></label><input type="datetime-local" id="when" name="when"></div>
+        <div class="field"><label for="checkDate">前確日<span class="req">必須</span></label><input type="date" id="checkDate" name="checkDate"></div>
+        <div class="field"><label for="callTime">前確時間<span class="opt">任意</span></label>
+          <select id="callTime" name="callTime"><option value="">選択してください</option><option value="30分以内">30分以内</option><option value="1000-1100">10:00〜11:00</option><option value="1100-1200">11:00〜12:00</option><option value="1200-1300">12:00〜13:00</option><option value="1300-1400">13:00〜14:00</option><option value="1400-1500">14:00〜15:00</option><option value="1500-1600">15:00〜16:00</option><option value="1600-1700">16:00〜17:00</option><option value="1700-1800">17:00〜18:00</option><option value="1800-1900">18:00〜19:00</option><option value="1900-2000">19:00〜20:00</option><option value="2000-2100">20:00〜21:00</option><option value="2130まで">21:00〜21:30（21時半まで）</option></select></div>
         <div class="field"><label for="method">アポの方法</label>
           <select id="method" name="method"><option value="">選択してください</option><option>訪問</option><option>電話</option><option>オンライン</option><option>来店</option></select></div>
       </div>
@@ -91,8 +94,6 @@
         <div class="field"><label for="dcard">dカード<span class="opt">任意</span></label>
           <select id="dcard" name="dcard"><option value="">選択してください</option><option>あり</option><option>なし</option><option>わからない</option></select></div>
         <div class="field"><label for="email">メール<span class="opt">任意</span></label><input type="email" id="email" name="email" inputmode="email" maxlength="100"></div>
-        <div class="field"><label for="callTime">次の電話希望時間<span class="opt">任意</span></label>
-          <select id="callTime" name="callTime"><option value="">選択してください</option><option value="30分以内">30分以内</option><option value="1000-1100">10:00〜11:00</option><option value="1100-1200">11:00〜12:00</option><option value="1200-1300">12:00〜13:00</option><option value="1300-1400">13:00〜14:00</option><option value="1400-1500">14:00〜15:00</option><option value="1500-1600">15:00〜16:00</option><option value="1600-1700">16:00〜17:00</option><option value="1700-1800">17:00〜18:00</option><option value="1800-1900">18:00〜19:00</option><option value="1900-2000">19:00〜20:00</option><option value="2000-2100">20:00〜21:00</option><option value="2130まで">21:00〜21:30（21時半まで）</option></select></div>
       </div>
 
       <div class="sec">
@@ -140,6 +141,15 @@
     })
     .catch(function () { show('ng'); });
 
+  // 初期値：アポ日時＝今、前確日＝今日
+  function setDefaults() {
+    var n = new Date(), p = function (x) { return ('0' + x).slice(-2); };
+    var day = n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate());
+    $('when').value = day + 'T' + p(n.getHours()) + ':' + p(n.getMinutes());
+    $('checkDate').value = day;
+  }
+  setDefaults();
+
   // 個人／法人の切り替え
   Array.prototype.forEach.call(document.querySelectorAll('#seg input'), function (r) {
     r.addEventListener('change', function () {
@@ -156,13 +166,14 @@
     var v = function (n) { return (f.elements[n].value || '').trim(); };
     var kind = f.querySelector('input[name=kind]:checked').value;
     var data = {
-      type: 'apo', key: KEY, staff: v('staff'), when: v('when'), method: v('method'), kind: kind,
+      type: 'apo', key: KEY, staff: v('staff'), when: v('when'), checkDate: v('checkDate'), method: v('method'), kind: kind,
       name: v('name'), kana: v('kana'), carrier: v('carrier'), line: v('line'), callTime: v('callTime'), gender: v('gender'), birth: v('birth'), zip: v('zip'), dcard: v('dcard'), plan: v('plan'), contact: v('contact'), phone: v('phone'), email: v('email'), address: v('address'),
       services: Array.prototype.slice.call(f.querySelectorAll('input[name=services]:checked')).map(function (i) { return i.value; }),
       source: v('source'), note: v('note'), website: v('website')
     };
     if (!data.staff) return showErr('担当スタッフを選んでください。', 'staff');
     if (!data.when) return showErr('アポ日時を入力してください。', 'when');
+    if (!data.checkDate) return showErr('前確日を入力してください。', 'checkDate');
     if (!data.name) return showErr(kind === '法人' ? '会社名を入力してください。' : 'お名前を入力してください。', 'name');
     if (data.phone.replace(/[^0-9０-９]/g, '').length < 10) return showErr('電話番号をご確認ください。', 'phone');
 
@@ -215,7 +226,7 @@
   });
 
   $('again').addEventListener('click', function () {
-    var staff = $('staff').value; f.reset(); $('staff').value = staff;
+    var staff = $('staff').value; f.reset(); $('staff').value = staff; setDefaults();
     $('seg').querySelector('input[value="個人"]').dispatchEvent(new Event('change'));
     show('formArea'); window.scrollTo(0, 0);
   });
