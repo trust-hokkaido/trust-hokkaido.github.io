@@ -92,11 +92,13 @@
           <select id="dcard" name="dcard"><option value="">選択してください</option><option>あり</option><option>なし</option><option>わからない</option></select></div>
         <div class="field"><label for="email">メール<span class="opt">任意</span></label><input type="email" id="email" name="email" inputmode="email" maxlength="100"></div>
         <div class="field"><label for="callTime">次の電話希望時間<span class="opt">任意</span></label>
-          <select id="callTime" name="callTime"><option value="">選択してください</option><option>30分以内</option><option>09:00〜10:00</option><option>10:00〜11:00</option><option>11:00〜12:00</option><option>12:00〜13:00</option><option>13:00〜14:00</option><option>14:00〜15:00</option><option>15:00〜16:00</option><option>16:00〜17:00</option><option>17:00〜18:00</option><option>18:00〜19:00</option><option>19:00〜20:00</option><option>20:00〜21:00</option><option>21:00〜21:30</option></select></div>
+          <select id="callTime" name="callTime"><option value="">選択してください</option><option value="30分以内">30分以内</option><option value="1000-1100">10:00〜11:00</option><option value="1100-1200">11:00〜12:00</option><option value="1200-1300">12:00〜13:00</option><option value="1300-1400">13:00〜14:00</option><option value="1400-1500">14:00〜15:00</option><option value="1500-1600">15:00〜16:00</option><option value="1600-1700">16:00〜17:00</option><option value="1700-1800">17:00〜18:00</option><option value="1800-1900">18:00〜19:00</option><option value="1900-2000">19:00〜20:00</option><option value="2000-2100">20:00〜21:00</option><option value="2130まで">21:00〜21:30（21時半まで）</option></select></div>
       </div>
 
       <div class="sec">
         <h2>商材と経路</h2>
+        <div class="field"><label for="plan">獲得プラン<span class="opt">任意</span></label>
+          <select id="plan" name="plan"><option value="">選択してください</option><option>20GB</option><option>100GB</option><option>無制限</option><option>1980</option><option>口座</option></select></div>
         <div class="field"><label>案内する商材<span class="opt">複数可</span></label><div class="svc" id="svc"></div></div>
         <div class="field"><label for="source">リスト名・紹介元<span class="opt">任意</span></label><input type="text" id="source" name="source" maxlength="60" placeholder="例）〇〇リスト／吾田さん紹介"></div>
         <div class="field"><label for="note">メモ<span class="opt">任意</span></label><textarea id="note" name="note" maxlength="500" placeholder="例）今のネットに不満あり。夕方以降が都合よい。"></textarea></div>
@@ -155,7 +157,7 @@
     var kind = f.querySelector('input[name=kind]:checked').value;
     var data = {
       type: 'apo', key: KEY, staff: v('staff'), when: v('when'), method: v('method'), kind: kind,
-      name: v('name'), kana: v('kana'), carrier: v('carrier'), line: v('line'), callTime: v('callTime'), gender: v('gender'), birth: v('birth'), zip: v('zip'), dcard: v('dcard'), contact: v('contact'), phone: v('phone'), email: v('email'), address: v('address'),
+      name: v('name'), kana: v('kana'), carrier: v('carrier'), line: v('line'), callTime: v('callTime'), gender: v('gender'), birth: v('birth'), zip: v('zip'), dcard: v('dcard'), plan: v('plan'), contact: v('contact'), phone: v('phone'), email: v('email'), address: v('address'),
       services: Array.prototype.slice.call(f.querySelectorAll('input[name=services]:checked')).map(function (i) { return i.value; }),
       source: v('source'), note: v('note'), website: v('website')
     };
