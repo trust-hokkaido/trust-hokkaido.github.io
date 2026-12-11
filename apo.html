@@ -75,8 +75,15 @@
         <div class="field"><label>区分</label>
           <div class="seg" id="seg"><label class="on"><input type="radio" name="kind" value="個人" checked>個人</label><label><input type="radio" name="kind" value="法人">法人</label></div></div>
         <div class="field"><label for="name" id="nameLabel">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" maxlength="80"></div>
+        <div class="field"><label for="kana">フリガナ<span class="opt">任意</span></label><input type="text" id="kana" name="kana" maxlength="80" placeholder="ヤマダ タロウ"></div>
         <div class="field hidden" id="contactField"><label for="contact">ご担当者のお名前<span class="opt">任意</span></label><input type="text" id="contact" name="contact" maxlength="50"></div>
         <div class="field"><label for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" name="phone" inputmode="tel" maxlength="20" placeholder="090-1234-5678"></div>
+        <div class="field"><label for="carrier">携帯キャリア<span class="opt">任意</span></label>
+          <select id="carrier" name="carrier"><option value="">選択してください</option><option>ドコモ</option><option>au</option><option>ソフトバンク</option><option>楽天モバイル</option><option>ahamo</option><option>povo</option><option>LINEMO</option><option>UQモバイル</option><option>ワイモバイル</option><option>格安SIM（その他）</option><option>わからない</option></select></div>
+        <div class="field"><label for="line">現回線<span class="opt">任意</span></label><input type="text" id="line" name="line" maxlength="60" list="lineList" placeholder="例）フレッツ光／ソフトバンクエアー／なし">
+          <datalist id="lineList"><option value="なし"><option value="フレッツ光"><option value="ドコモ光"><option value="auひかり"><option value="ソフトバンク光"><option value="NURO光"><option value="楽天ひかり"><option value="ソフトバンクエアー"><option value="ホームルーター（ドコモ home 5G）"><option value="ポケットWiFi"><option value="建物の無料ネット"></datalist></div>
+        <div class="field"><label for="callTime">次の電話希望時間<span class="opt">任意</span></label>
+          <select id="callTime" name="callTime"><option value="">選択してください</option><option>30分以内</option><option>09:00〜10:00</option><option>10:00〜11:00</option><option>11:00〜12:00</option><option>12:00〜13:00</option><option>13:00〜14:00</option><option>14:00〜15:00</option><option>15:00〜16:00</option><option>16:00〜17:00</option><option>17:00〜18:00</option><option>18:00〜19:00</option><option>19:00〜20:00</option><option>20:00〜21:00</option><option>21:00〜21:30</option></select></div>
         <div class="field"><label for="email">メール<span class="opt">任意</span></label><input type="email" id="email" name="email" inputmode="email" maxlength="100"></div>
         <div class="field"><label for="address">住所<span class="opt">任意</span></label><input type="text" id="address" name="address" maxlength="150" placeholder="札幌市〇〇区…"></div>
       </div>
@@ -139,7 +146,7 @@
     var kind = f.querySelector('input[name=kind]:checked').value;
     var data = {
       type: 'apo', key: KEY, staff: v('staff'), when: v('when'), method: v('method'), kind: kind,
-      name: v('name'), contact: v('contact'), phone: v('phone'), email: v('email'), address: v('address'),
+      name: v('name'), kana: v('kana'), carrier: v('carrier'), line: v('line'), callTime: v('callTime'), contact: v('contact'), phone: v('phone'), email: v('email'), address: v('address'),
       services: Array.prototype.slice.call(f.querySelectorAll('input[name=services]:checked')).map(function (i) { return i.value; }),
       source: v('source'), note: v('note'), website: v('website')
     };
